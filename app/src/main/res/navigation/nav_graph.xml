@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/mainFragment"
-        android:name="com.ppiflutter.mynotes.ListFragment"
+        android:name="com.ppiflutter.mynotes.ui.ListFragment"
         android:label="MainFragment"
         tools:layout="@layout/fragment_list"></fragment>
 </navigation>

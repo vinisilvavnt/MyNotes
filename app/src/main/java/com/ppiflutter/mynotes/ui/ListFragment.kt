@@ -1,4 +1,4 @@
-package com.ppiflutter.mynotes
+package com.ppiflutter.mynotes.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.ppiflutter.mynotes.databinding.FragmentListBinding
+import com.ppiflutter.mynotes.model.getSampleTasks
 
 class ListFragment : Fragment() {
 
@@ -19,6 +20,18 @@ class ListFragment : Fragment() {
     ): View? {
         _binding = FragmentListBinding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val taskList = getSampleTasks()
+        val taskAdapter = TaskListAdapter(taskList)
+
+        binding.taskList.apply {
+            layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
+            adapter = taskAdapter
+        }
     }
 
     override fun onDestroyView() {

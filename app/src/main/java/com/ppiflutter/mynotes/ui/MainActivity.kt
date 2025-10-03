@@ -1,4 +1,4 @@
-package com.ppiflutter.mynotes
+package com.ppiflutter.mynotes.ui
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

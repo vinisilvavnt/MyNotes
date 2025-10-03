@@ -1,4 +1,4 @@
-package com.ppiflutter.mynotes
+package com.ppiflutter.mynotes.ui
 
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
