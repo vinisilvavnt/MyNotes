@@ -10,8 +10,11 @@ class TaskListAdapter(private val tasks: List<TaskModel>) :
     RecyclerView.Adapter<TaskListAdapter.TaskViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TaskViewHolder {
-        val binding =
-            TaskListItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = TaskListItemBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
         return TaskViewHolder(binding)
     }
 

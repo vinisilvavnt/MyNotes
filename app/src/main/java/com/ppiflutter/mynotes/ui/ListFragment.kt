@@ -5,7 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.ppiflutter.mynotes.databinding.FragmentListBinding
+import com.ppiflutter.mynotes.model.TaskModel
 import com.ppiflutter.mynotes.model.getSampleTasks
 
 class ListFragment : Fragment() {
@@ -28,9 +30,17 @@ class ListFragment : Fragment() {
         val taskList = getSampleTasks()
         val taskAdapter = TaskListAdapter(taskList)
 
-        binding.taskList.apply {
+        binding.recyclerTaskList.apply {
             layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
             adapter = taskAdapter
+        }
+
+        binding.fabAddNewTask.setOnClickListener {
+            val action =
+                ListFragmentDirections.actionListFragmentToDetailFragment(
+                    taskModel = TaskModel()
+                )
+            findNavController().navigate(action)
         }
     }
 
