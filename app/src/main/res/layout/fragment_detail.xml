@@ -6,7 +6,18 @@
     android:layout_height="match_parent"
     tools:context=".ui.DetailFragment">
 
-    <EditText
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_task"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#EADDFF"
+        android:title="@string/toolbar_title_task"
+        app:layout_constraintBottom_toTopOf="@id/edt_detail_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/edt_detail_title"
         android:layout_width="0dp"
         android:layout_height="50dp"
@@ -18,9 +29,9 @@
         app:layout_constraintBottom_toTopOf="@id/edt_detail_body"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/toolbar_task" />
 
-    <EditText
+    <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/edt_detail_body"
         android:layout_width="0dp"
         android:layout_height="0dp"

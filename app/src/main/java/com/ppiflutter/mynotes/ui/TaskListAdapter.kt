@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.ppiflutter.mynotes.databinding.TaskListItemBinding
 import com.ppiflutter.mynotes.model.TaskModel
 
-class TaskListAdapter(private val tasks: List<TaskModel>) :
+class TaskListAdapter(private var tasks: List<TaskModel>) :
     RecyclerView.Adapter<TaskListAdapter.TaskViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TaskViewHolder {
@@ -20,18 +20,24 @@ class TaskListAdapter(private val tasks: List<TaskModel>) :
 
     override fun onBindViewHolder(holder: TaskViewHolder, position: Int) {
         val task = tasks[position]
-        holder.bind(task)
+        holder.binding.run {
+            taskTitle.text = task.title
+            taskBody.text = task.body
+        }
     }
 
     override fun getItemCount() = tasks.size
 
-    inner class TaskViewHolder(private val binding: TaskListItemBinding) :
-        RecyclerView.ViewHolder(binding.root) {
-        fun bind(task: TaskModel) {
-            binding.run {
-                taskTitle.text = task.title
-                taskBody.text = task.body
-            }
-        }
+    fun addTask(task: TaskModel) {
+        tasks += task
+        notifyItemInserted(tasks.lastIndex)
     }
+
+    fun submitList(newTasks: List<TaskModel>) {
+        tasks = newTasks
+        notifyDataSetChanged()
+    }
+
+    inner class TaskViewHolder(val binding: TaskListItemBinding) :
+        RecyclerView.ViewHolder(binding.root)
 }

@@ -13,7 +13,7 @@
         android:orientation="vertical"
         android:padding="8dp">
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/task_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -25,20 +25,20 @@
         <View
             android:id="@+id/task_divider"
             android:layout_width="match_parent"
-            android:layout_height="1dp"
+            android:layout_height="2dp"
             android:layout_marginVertical="4dp"
             android:background="@android:color/darker_gray"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/task_title" />
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/task_body"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="14sp"
             app:layout_constraintStart_toStartOf="@id/task_title"
-            app:layout_constraintTop_toTopOf="@id/task_divider" />
+            app:layout_constraintTop_toBottomOf="@id/task_divider" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

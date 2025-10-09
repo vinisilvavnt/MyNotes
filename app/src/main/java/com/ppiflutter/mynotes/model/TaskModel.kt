@@ -7,4 +7,7 @@ import kotlinx.parcelize.Parcelize
 data class TaskModel(
     val title: String = "",
     val body: String = "",
-) : Parcelable
+) : Parcelable {
+
+    fun valid() = !title.isBlank() || !body.isBlank()
+}

@@ -5,15 +5,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.ppiflutter.mynotes.databinding.FragmentListBinding
 import com.ppiflutter.mynotes.model.TaskModel
-import com.ppiflutter.mynotes.model.getSampleTasks
+import com.ppiflutter.mynotes.ui.viewmodel.TaskViewModel
 
 class ListFragment : Fragment() {
 
     private var _binding: FragmentListBinding? = null
     private val binding get() = _binding!!
+    private val viewModel by activityViewModels<TaskViewModel>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,9 +29,7 @@ class ListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val taskList = getSampleTasks()
-        val taskAdapter = TaskListAdapter(taskList)
-
+        val taskAdapter = TaskListAdapter(emptyList())
         binding.recyclerTaskList.apply {
             layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
             adapter = taskAdapter
@@ -41,6 +41,10 @@ class ListFragment : Fragment() {
                     taskModel = TaskModel()
                 )
             findNavController().navigate(action)
+        }
+
+        viewModel.tasks.observe(viewLifecycleOwner) { tasks ->
+            taskAdapter.submitList(tasks)
         }
     }
 
