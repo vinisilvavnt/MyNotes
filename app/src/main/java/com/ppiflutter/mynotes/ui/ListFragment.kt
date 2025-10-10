@@ -6,10 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.ppiflutter.mynotes.databinding.FragmentListBinding
 import com.ppiflutter.mynotes.model.TaskModel
 import com.ppiflutter.mynotes.ui.viewmodel.TaskViewModel
+import kotlinx.coroutines.launch
 
 class ListFragment : Fragment() {
 
@@ -46,6 +48,7 @@ class ListFragment : Fragment() {
             findNavController().navigate(action)
         }
 
+        lifecycleScope.launch { viewModel.loadTasks() }
         viewModel.tasks.observe(viewLifecycleOwner) { tasks ->
             taskAdapter.submitList(tasks)
         }
