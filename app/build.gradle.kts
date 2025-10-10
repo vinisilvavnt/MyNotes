@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.safe.args)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -52,6 +53,12 @@ java {
     }
 }
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+    arg("room.incremental", "true")
+    arg("room.expandProjection", "true")
+}
+
 dependencies {
     // default libs
     implementation(libs.androidx.core.ktx)
@@ -65,6 +72,11 @@ dependencies {
     // navigation libs
     implementation(libs.nav.fragment.ktx)
     implementation(libs.nav.ui.ktx)
+
+    // room libs
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
 
     // test libs
     testImplementation(libs.junit)

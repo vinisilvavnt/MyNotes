@@ -7,12 +7,22 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
+import com.ppiflutter.mynotes.data.TasksDatabase
 import com.ppiflutter.mynotes.databinding.ActivityMainBinding
+import com.ppiflutter.mynotes.ui.viewmodel.TaskViewModel.TaskViewModelFactory
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var navController: NavController
+
+    val tasksDao by lazy {
+        TasksDatabase.getInstance(this).getTaskDao()
+    }
+
+    val viewModelFactory: TaskViewModelFactory by lazy {
+        TaskViewModelFactory(tasksDao)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
