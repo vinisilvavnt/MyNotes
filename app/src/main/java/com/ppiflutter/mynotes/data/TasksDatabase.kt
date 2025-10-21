@@ -20,13 +20,14 @@ abstract class TasksDatabase : RoomDatabase() {
     companion object {
         @Volatile
         private var INSTANCE: TasksDatabase? = null
+        private const val DB_TASKS_DATA = "tasks_data"
 
         fun getInstance(context: Context): TasksDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     TasksDatabase::class.java,
-                    "tasks_data"
+                    DB_TASKS_DATA
                 ).build()
             }
         }

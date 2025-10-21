@@ -23,11 +23,20 @@ class ListFragment : BaseFragment<FragmentListBinding>() {
         super.onViewCreated(view, savedInstanceState)
 
         val taskAdapter = TaskListAdapter(emptyList())
+        configureList(taskAdapter)
+        configureFab()
+        loadTasks()
+        observeTasks(taskAdapter)
+    }
+
+    private fun configureList(taskAdapter: TaskListAdapter) {
         binding.recyclerTaskList.apply {
             layoutManager = LinearLayoutManager(context)
             adapter = taskAdapter
         }
+    }
 
+    private fun configureFab() {
         binding.fabAddNewTask.setOnClickListener {
             val action =
                 ListFragmentDirections.actionListFragmentToDetailFragment(
@@ -35,8 +44,13 @@ class ListFragment : BaseFragment<FragmentListBinding>() {
                 )
             findNavController().navigate(action)
         }
+    }
 
+    private fun loadTasks() {
         lifecycleScope.launch { viewModel.loadTasks() }
+    }
+
+    private fun observeTasks(taskAdapter: TaskListAdapter) {
         viewModel.tasks.observe(viewLifecycleOwner) { tasks ->
             taskAdapter.submitList(tasks)
         }
