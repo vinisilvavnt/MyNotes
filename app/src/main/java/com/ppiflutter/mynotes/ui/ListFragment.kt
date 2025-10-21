@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.ppiflutter.mynotes.databinding.FragmentListBinding
@@ -18,8 +17,8 @@ class ListFragment : Fragment() {
     private var _binding: FragmentListBinding? = null
     private val binding get() = _binding!!
     private val viewModel: TaskViewModel by lazy {
-        val factory = (requireActivity() as MainActivity).viewModelFactory
-        ViewModelProvider(requireActivity(), factory)[TaskViewModel::class.java]
+        val mainActivity = requireActivity() as MainActivity
+        mainActivity.viewModel
     }
 
     override fun onCreateView(

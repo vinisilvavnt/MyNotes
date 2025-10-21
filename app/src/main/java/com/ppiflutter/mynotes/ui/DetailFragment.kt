@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.ppiflutter.mynotes.R
 import com.ppiflutter.mynotes.databinding.FragmentDetailBinding
@@ -20,8 +19,8 @@ class DetailFragment : Fragment() {
     private var _binding: FragmentDetailBinding? = null
     private val binding get() = _binding!!
     private val viewModel: TaskViewModel by lazy {
-        val factory = (requireActivity() as MainActivity).viewModelFactory
-        ViewModelProvider(requireActivity(), factory)[TaskViewModel::class.java]
+        val mainActivity = requireActivity() as MainActivity
+        mainActivity.viewModel
     }
 
     override fun onCreateView(
