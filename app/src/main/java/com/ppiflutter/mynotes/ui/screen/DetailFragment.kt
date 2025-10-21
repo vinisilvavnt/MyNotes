@@ -1,4 +1,4 @@
-package com.ppiflutter.mynotes.ui
+package com.ppiflutter.mynotes.ui.screen
 
 import android.os.Build
 import android.os.Bundle
@@ -7,30 +7,17 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.ppiflutter.mynotes.R
 import com.ppiflutter.mynotes.databinding.FragmentDetailBinding
 import com.ppiflutter.mynotes.model.TaskModel
-import com.ppiflutter.mynotes.ui.viewmodel.TaskViewModel
 
-class DetailFragment : Fragment() {
+class DetailFragment : BaseFragment<FragmentDetailBinding>() {
 
-    private var _binding: FragmentDetailBinding? = null
-    private val binding get() = _binding!!
-    private val viewModel: TaskViewModel by lazy {
-        val mainActivity = requireActivity() as MainActivity
-        mainActivity.viewModel
-    }
-
-    override fun onCreateView(
+    override fun bindView(
         inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        _binding = FragmentDetailBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+        container: ViewGroup?
+    ) = FragmentDetailBinding.inflate(inflater, container, false)
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -66,11 +53,5 @@ class DetailFragment : Fragment() {
                 }
             }
         }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        binding.toolbarTask.menu.clear()
-        _binding = null
     }
 }

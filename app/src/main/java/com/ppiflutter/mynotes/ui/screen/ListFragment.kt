@@ -1,41 +1,30 @@
-package com.ppiflutter.mynotes.ui
+package com.ppiflutter.mynotes.ui.screen
 
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.ppiflutter.mynotes.databinding.FragmentListBinding
 import com.ppiflutter.mynotes.model.TaskModel
-import com.ppiflutter.mynotes.ui.viewmodel.TaskViewModel
+import com.ppiflutter.mynotes.ui.TaskListAdapter
 import kotlinx.coroutines.launch
 
-class ListFragment : Fragment() {
+class ListFragment : BaseFragment<FragmentListBinding>() {
 
-    private var _binding: FragmentListBinding? = null
-    private val binding get() = _binding!!
-    private val viewModel: TaskViewModel by lazy {
-        val mainActivity = requireActivity() as MainActivity
-        mainActivity.viewModel
-    }
-
-    override fun onCreateView(
+    override fun bindView(
         inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        _binding = FragmentListBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+        container: ViewGroup?
+    ) = FragmentListBinding.inflate(inflater, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         val taskAdapter = TaskListAdapter(emptyList())
         binding.recyclerTaskList.apply {
-            layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
+            layoutManager = LinearLayoutManager(context)
             adapter = taskAdapter
         }
 
@@ -51,10 +40,5 @@ class ListFragment : Fragment() {
         viewModel.tasks.observe(viewLifecycleOwner) { tasks ->
             taskAdapter.submitList(tasks)
         }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }
