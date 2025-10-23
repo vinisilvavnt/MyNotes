@@ -1,7 +1,5 @@
 <resources>
-    <string name="app_name">MyNotes</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="app_name" translatable="false">MyNotes</string>
     <string name="title_hint">Title</string>
     <string name="body_hint">Task body</string>
     <string name="fab_new_task">New task</string>

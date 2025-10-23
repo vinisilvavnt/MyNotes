@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_hint">Título</string>
+    <string name="body_hint">Corpo da tarefa</string>
+    <string name="fab_new_task">Nova tarefa</string>
+    <string name="item_save_task">Salvar tarefa</string>
+    <string name="toolbar_title_task">Tarefa</string>
+    <string name="invalid_task_toast_message">Uma tarefa válida (com título ou corpo) é necessária</string>
+</resources>
