@@ -1,7 +1,26 @@
 <resources>
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MyNotes" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+    <style name="Theme.MyNotes" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary_gray_dark</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+
+        <item name="colorSecondary">@color/secondary_gray_light</item>
+        <item name="colorOnSecondary">@color/text_on_secondary</item>
+
+        <item name="colorAccent">@color/accent_blue</item>
+
+        <item name="android:colorBackground">@color/background_off_white</item>
+        <item name="colorOnBackground">@color/text_primary_on_background</item>
+
+        <item name="colorSurface">@color/background_off_white</item>
+        <item name="colorOnSurface">@color/text_primary_on_background</item>
+
+        <item name="colorError">@color/error_red</item>
+        <item name="colorOnError">#000000</item>
+
+        <item name="android:textColorPrimary">@color/text_primary_on_background</item>
+        <item name="android:textColorSecondary">@color/text_secondary_on_background</item>
+
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
     </style>
 </resources>
