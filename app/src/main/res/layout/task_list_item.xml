@@ -15,10 +15,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/task_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="18sp"
-            android:textStyle="bold"
+            style="@style/MyNotes.TextView.Title"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -34,9 +31,7 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/task_body"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="14sp"
+            style="@style/MyNotes.TextView.Body"
             app:layout_constraintStart_toStartOf="@id/task_title"
             app:layout_constraintTop_toBottomOf="@id/task_divider" />
 
