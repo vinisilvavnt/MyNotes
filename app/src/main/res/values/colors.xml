@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="primary_gray_dark">#424242</color>
+    <color name="secondary_gray_light">#BDBDBD</color>
+    <color name="accent_blue">#448AFF</color>
+    <color name="background_off_white">#F5F5F5</color>
+    <color name="error_red">#B00020</color>
+
+    <color name="text_primary_on_background">#DE000000</color>
+    <color name="text_secondary_on_background">#8A000000</color>
+
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_secondary">#000000</color>
+    <color name="text_on_accent">#FFFFFF</color>
 </resources>
