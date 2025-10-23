@@ -4,6 +4,7 @@
     <style name="MyNotes.TextView.Base" parent="Widget.AppCompat.TextView">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="fontFamily">@font/metamorphous</item>
     </style>
 
     <style name="MyNotes.TextView.Title" parent="MyNotes.TextView.Base">
